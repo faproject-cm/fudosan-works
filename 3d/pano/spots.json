@@ -1,0 +1,418 @@
+{
+  "_note": "撮った地点。pos_mm は図面の mm(x=東, y=南)。three.js では X=x/1000, Z=y/1000。yaw_deg は写真の中心が向く方位(0=北,90=西,180=南,270=東)。kind=door は入れない部屋(名札を扉の前に出す)。_unused は地点にしない写真。",
+  "cam_h_mm": 1070,
+  "spots": [
+    {
+      "id": 411,
+      "file": "R0010411",
+      "name": "玄関",
+      "kind": "walk",
+      "pos_mm": [
+        2148,
+        6815
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 179.26,
+      "conf": "図面から割り出し（残差 最大0.5°）",
+      "yaw_how": "pose_manual.py 2026-11-12: 縦線4本(天井線は参考)",
+      "_prev": {
+        "pos_mm": [
+          1900,
+          6600
+        ],
+        "yaw_deg": 180,
+        "conf": "写真から推測",
+        "yaw_how": "photo_yaw.json(確かめ済み)"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010411_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 412,
+      "file": "R0010412",
+      "name": "玄関(上がり口)",
+      "kind": "walk",
+      "pos_mm": [
+        1002,
+        6644
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 273.65,
+      "conf": "図面から割り出し（残差 最大0.0°）",
+      "yaw_how": "pose_manual.py 2026-11-12: 縦線3本ちょうど(検証弱)。天井線は参考",
+      "yaw_corr": {
+        "corr": 0.2,
+        "second": 0.18
+      },
+      "note": "位置は inputs.json(目で見た仮)。411 とほぼ同じ所。写真で廊下が正面にあることを目で確認",
+      "_prev": {
+        "pos_mm": [
+          1900,
+          6400
+        ],
+        "yaw_deg": 3.9,
+        "conf": "推測",
+        "yaw_how": "相互相関 411↔412"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010412_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 413,
+      "file": "R0010413",
+      "name": "廊下",
+      "kind": "walk",
+      "pos_mm": [
+        1901,
+        5051
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 182.84,
+      "conf": "図面から割り出し（残差 最大0.3°）",
+      "yaw_how": "pose_manual.py 2026-11-12",
+      "yaw_corr": {
+        "corr": 0.26,
+        "second": 0.26,
+        "used": false
+      },
+      "note": "位置は inputs.json(目で見た仮)",
+      "_prev": {
+        "pos_mm": [
+          1900,
+          5500
+        ],
+        "yaw_deg": 183,
+        "conf": "推測",
+        "yaw_how": "写真に写る玄関ドア(真南)と洗面台(西)の方位から。相互相関 417↔413 は 0.26 で次点と同点だったので使わない"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010413_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 417,
+      "file": "R0010417",
+      "name": "洗面前",
+      "kind": "walk",
+      "pos_mm": [
+        1941,
+        4834
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 0.25,
+      "conf": "図面から割り出し（残差 最大1.5°）",
+      "yaw_how": "pose_manual.py 2026-11-12",
+      "_prev": {
+        "pos_mm": [
+          1950,
+          5400
+        ],
+        "yaw_deg": 0,
+        "conf": "写真から推測",
+        "yaw_how": "photo_yaw.json(確かめ済み)"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010417_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 419,
+      "file": "R0010419",
+      "name": "DK 奥",
+      "kind": "walk",
+      "pos_mm": [
+        2309,
+        3608
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 1.66,
+      "conf": "図面から割り出し（残差 最大1.0°）",
+      "yaw_how": "pose_manual.py 2026-11-12: 壁角2+カウンター端2",
+      "yaw_corr": {
+        "corr": 0.21,
+        "second": 0.19
+      },
+      "orig_pos_mm": [
+        2000,
+        3000
+      ],
+      "note": "元の推測位置(2000,3000)から、図面の壁角・カウンター端で割り出した位置へ。食卓は写真に合わせて北へ移した(縁まで 137mm。写真では手前縁が真下の約140mm先)",
+      "_prev": {
+        "pos_mm": [
+          2000,
+          2650
+        ],
+        "yaw_deg": 352.3,
+        "conf": "推測",
+        "yaw_how": "相互相関 420↔419。写真のキッチン(西)・東窓の方位と合うことを目で確認"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010419_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 420,
+      "file": "R0010420",
+      "name": "DK キッチン前",
+      "kind": "walk",
+      "pos_mm": [
+        1005,
+        3842
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 90.9,
+      "conf": "図面から割り出し（残差 最大0.9°）",
+      "yaw_how": "pose_solve.py 2026-11-12",
+      "_prev": {
+        "pos_mm": [
+          1800,
+          4000
+        ],
+        "yaw_deg": 90,
+        "conf": "写真から推測",
+        "yaw_how": "photo_yaw.json(確かめ済み)"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010420_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 421,
+      "file": "R0010421",
+      "name": "洋室(入口)",
+      "kind": "walk",
+      "pos_mm": [
+        2168,
+        2222
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 91.8,
+      "conf": "図面から割り出し（残差 最大1.8°）",
+      "yaw_how": "pose_manual.py 2026-11-12: 壁角・クローゼット角・カウンター端・冷蔵庫・床線",
+      "_prev": {
+        "pos_mm": [
+          2500,
+          2170
+        ],
+        "yaw_deg": 90,
+        "conf": "写真から推測",
+        "yaw_how": "photo_yaw.json(確かめ済み)"
+      },
+      "gen": [
+        "gen/R0010421_g1",
+        "gen/R0010421_g2",
+        "gen/R0010421_g3",
+        "gen/R0010421_g4",
+        "gen/R0010421_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 422,
+      "file": "R0010422",
+      "name": "洋室(ベッド横)",
+      "kind": "walk",
+      "pos_mm": [
+        1450,
+        1000
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 81.2,
+      "conf": "推測",
+      "yaw_how": "相互相関 421↔422。ベッド(421 では北東)が写真の東側に出ることを目で確認",
+      "yaw_corr": {
+        "corr": 0.43,
+        "second": 0.43
+      },
+      "orig_pos_mm": [
+        2000,
+        1000
+      ],
+      "note": "元の位置(2000,1000)はベッド(x1830〜3790,y60〜1460)の中。ベッドの西へ 0.38m 空けて寄せた",
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010422_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 414,
+      "file": "R0010414",
+      "name": "トイレ",
+      "kind": "door",
+      "pos_mm": [
+        880,
+        5858
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 274.8,
+      "conf": "図面から割り出し（2026-11-12 濡れ部屋の配置一覧で依頼者OK）",
+      "yaw_how": "pose_manual 2026-11-12: 写真の壁角・戸の縦線と図面から",
+      "label_m": [
+        1.3,
+        1.75,
+        5.825
+      ],
+      "stand_mm": [
+        1800,
+        5825
+      ],
+      "door_node": "door_FRWD2a",
+      "note": "扉 WD2a: x=1.28m, z=5.43〜6.22m(glb の door_FRWD2a)。廊下側から名札を出し、押すと扉の前まで歩いてから写真へ",
+      "_prev": {
+        "pos_mm": [
+          700,
+          5800
+        ],
+        "yaw_deg": 278,
+        "conf": "推測",
+        "yaw_how": "写真の扉(WD2a)が中心に写る。扉の方位 東(270°)から"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010414_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 415,
+      "file": "R0010415",
+      "name": "洗面脱衣室",
+      "kind": "door",
+      "pos_mm": [
+        2802,
+        4975
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 269.3,
+      "conf": "図面から割り出し（2026-11-12 濡れ部屋の配置一覧で依頼者OK）",
+      "yaw_how": "pose_manual 2026-11-12: 写真の壁角・戸の縦線と図面から",
+      "label_m": [
+        2.33,
+        1.75,
+        4.93
+      ],
+      "stand_mm": [
+        1850,
+        4930
+      ],
+      "door_node": "door_FRWD2b",
+      "note": "扉 WD2b: x=2.355m, z=4.51〜5.355m(glb の door_FRWD2b)",
+      "_prev": {
+        "pos_mm": [
+          3000,
+          4950
+        ],
+        "yaw_deg": 272,
+        "conf": "推測",
+        "yaw_how": "写真の扉(WD2b)が中心の反対側(後ろ)に写る。扉の方位 西(90°)から"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010415_g5"
+      ],
+      "gen_pick": 5
+    },
+    {
+      "id": 416,
+      "file": "R0010416",
+      "name": "浴室",
+      "kind": "door",
+      "pos_mm": [
+        3207,
+        6042
+      ],
+      "cam_h_mm": 1070,
+      "yaw_deg": 183.27,
+      "conf": "図面から割り出し（2026-11-12 濡れ部屋の配置一覧で依頼者OK）",
+      "yaw_how": "pose_manual 2026-11-12: 写真の壁角・戸の縦線と図面から",
+      "label_m": [
+        2.49,
+        1.75,
+        5.86
+      ],
+      "stand_mm": [
+        1950,
+        5860
+      ],
+      "door_node": null,
+      "note": "UB の扉は params.json・fixtures.json に無い(3D にも無いかもしれない)。廊下の東の突き当たり(x=2.515m, z=5.44〜6.285m)の仮の位置。向きも仮",
+      "_prev": {
+        "pos_mm": [
+          3200,
+          6300
+        ],
+        "yaw_deg": 244,
+        "conf": "推測",
+        "yaw_how": "写真の扉が右後ろに写る。扉の方位を 西(90°)と仮定して"
+      },
+      "gen": [
+        null,
+        null,
+        null,
+        null,
+        "gen/R0010416_g5"
+      ],
+      "gen_pick": 5
+    }
+  ],
+  "_unused": [
+    {
+      "id": 418,
+      "file": "R0010418",
+      "note": "417 とほぼ同じ所(inputs.json では 10cm 北)。地点にはしない",
+      "pos_mm": [
+        1950,
+        5300
+      ],
+      "yaw_deg": 0.0,
+      "yaw_corr": {
+        "corr": 0.76,
+        "second": 0.5
+      },
+      "conf": "推測",
+      "yaw_how": "相互相関 417↔418"
+    }
+  ]
+}

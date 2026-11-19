@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>3D内覧 蒲田401</title>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<style>
+  /* 会社サイト用の写し（2026-11-19）。元は step3_viewer/index.html。部屋は kamata401.glb をそのまま読む */
+  :root{color-scheme:dark;--bg:#2a2622;--fg:#fff}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--fg);
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .ui{position:fixed;pointer-events:none}
+  #help{left:50%;top:14%;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:12px 18px;border-radius:10px;
+    font-size:14px;line-height:1.7;text-align:center;transition:opacity .8s;white-space:pre;max-width:92vw;box-sizing:border-box}
+  #reset{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));pointer-events:auto;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:8px;
+    padding:6px 10px;font:12px "Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;cursor:pointer}
+  #reset:focus-visible,#back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  #debug{left:8px;top:8px;font-size:12px;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:6px;white-space:pre;display:none}
+  #notice{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:11px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;display:none}
+  #loading{inset:0;display:flex;align-items:center;justify-content:center;background:#2b2f36;font-size:18px;z-index:10}
+  #back{left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;pointer-events:auto;background:rgba(20,18,16,.72);color:#fff;
+    border:1.5px solid rgba(255,255,255,.7);border-radius:22px;padding:10px 22px;font:600 15px "Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;cursor:pointer}
+  #stick{left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);
+    border:2px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none;display:none}
+  #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="help" class="ui"></div>
+<button id="reset" class="ui">リセット（最初の位置に戻る）</button>
+<button id="back" class="ui">3Dで歩く</button>
+<div id="debug" class="ui"></div>
+<div id="notice" class="ui"></div>
+<div id="stick" class="ui"><div id="knob"></div></div>
+<div id="loading" class="ui">読み込み中… 0%</div>
+<script>
+// three.js（CDN）や viewer.js の読み込み失敗・15秒たっても始まらない場合の表示
+(function () {
+  function fail() {
+    if (window.__viewerStarted) return;
+    var l = document.getElementById('loading');
+    l.style.padding = '0 24px'; l.style.textAlign = 'center'; l.style.fontSize = '16px';
+    l.textContent = '読み込めませんでした。通信を確かめて再読み込みしてください';
+  }
+  window.__viewerFail = fail;
+  setTimeout(fail, 15000);
+})();
+</script>
+<script type="module" src="./viewer.js" onerror="__viewerFail()"></script>
+</body>
+</html>
