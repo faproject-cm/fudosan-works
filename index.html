@@ -584,7 +584,7 @@ button { font-family: inherit; }
   var a = document.querySelectorAll('a[href^="./3d/"]');
   for (var i = 0; i < a.length; i++) a[i].setAttribute('href', './3d/?c=' + c);
   try { var k = 'fa_open_top_' + c; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-  var u = LOG + '?c=' + c + '&p=top&u=' + encodeURIComponent(navigator.userAgent.slice(0, 200));
+  var u = LOG + '?k=' + c + '&p=top&u=' + encodeURIComponent(navigator.userAgent.slice(0, 200));
   try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch (e) { new Image().src = u; }
 })();
 </script>
