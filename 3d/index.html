@@ -57,5 +57,17 @@
 })();
 </script>
 <script type="module" src="./viewer.js" onerror="__viewerFail()"></script>
+<script>
+/* 開封記録（2026-11-27）: 専用リンク ?c=番号 で開かれたときだけ、開いたことを記録する（1つのタブで1回） */
+(function () {
+  var LOG = 'https://script.google.com/macros/s/AKfycbwSrszOOdxU1qrGRdsf8Vjl1qIUwhbT9BmluWGDfzIJR3BOD3D_RI8xJTD46ZNF8s2hbA/exec';
+  var m = /[?&]c=([a-z]{1,2}\d{3})(?:&|$)/i.exec(location.search);
+  if (!m) return;
+  var c = m[1].toLowerCase();
+  try { var k = 'fa_open_3d_' + c; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  var u = LOG + '?c=' + c + '&p=3d&u=' + encodeURIComponent(navigator.userAgent.slice(0, 200));
+  try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch (e) { new Image().src = u; }
+})();
+</script>
 </body>
 </html>
