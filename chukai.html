@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>不動産 制作実績｜賃貸仲介会社さま向け</title>
+<!-- Design: Presentation Chef (https://github.com/sacredvoid/presentation-chef), MIT License, Copyright (c) 2026 sacredvoid -->
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-muted: #aeaeb2;
+  --accent-1: #0071e3;
+  --accent-2-end: #6e3aff;
+  --gray-100: #f5f5f7;
+  --gray-200: #d2d2d7;
+  --card-bg: rgba(0, 0, 0, 0.03);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --transition-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --slide-duration: 600ms;
+  /* 文字と余白の基準。画面の幅と高さの小さい方で決める */
+  --u: clamp(9px, min(1vw, 1.9vh), 22px);
+  --pad-y: clamp(14px, 3.2vh, 34px);
+  /* 見出しを除いた、中身に使える高さ */
+  --avail: calc(100vh - var(--pad-y) * 2 - var(--u) * 8.8 - 6px);
+}
+html { scroll-behavior: auto; overflow: hidden; background: #ffffff; color-scheme: light; }
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: #ffffff;
+  color: #1d1d1f;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button { font-family: inherit; }
+
+/* Progress Bar */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2-end));
+  z-index: 200;
+  transition: width 0.6s var(--transition-cinematic);
+  box-shadow: 0 0 8px rgba(0, 113, 227, 0.3);
+}
+
+/* Navigation Dots */
+.nav-dots {
+  position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 14px; z-index: 150;
+}
+.nav-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--gray-200); cursor: pointer;
+  transition: all 0.3s ease; border: none; padding: 0; position: relative;
+}
+.nav-dot:hover { background: var(--accent-1); transform: scale(1.3); }
+.nav-dot.active { background: var(--accent-1); transform: scale(1.4); box-shadow: 0 0 8px rgba(0, 113, 227, 0.4); }
+.nav-dot::before {
+  content: attr(data-label);
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: var(--text-secondary); white-space: nowrap;
+  background: rgba(255,255,255,.92); padding: 2px 6px; border-radius: 4px;
+  opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+}
+.nav-dot:hover::before { opacity: 1; }
+
+/* Keyboard Hint */
+.keyboard-hint {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--text-muted); z-index: 150;
+  transition: opacity 0.4s ease;
+}
+.keyboard-hint.hidden { opacity: 0; pointer-events: none; }
+.key-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 6px; border-radius: 6px;
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  font-size: 12px; color: var(--text-secondary);
+}
+.key-icon.arrow-down { animation: bounceArrow 2s ease-in-out infinite; }
+@keyframes bounceArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+/* Slide Container */
+.slide-container { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+.slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: safe center;
+  padding: var(--pad-y) clamp(16px, 4vw, 72px);
+  opacity: 0; visibility: hidden;
+  transform: scale(0.95) translateY(30px);
+  transition: opacity var(--slide-duration) var(--transition-cinematic),
+              transform var(--slide-duration) var(--transition-cinematic),
+              visibility 0s linear var(--slide-duration);
+  will-change: opacity, transform;
+  overflow-y: auto; overflow-x: hidden;
+}
+.slide.active {
+  opacity: 1; visibility: visible; transform: scale(1) translateY(0);
+  transition: opacity var(--slide-duration) var(--transition-cinematic),
+              transform var(--slide-duration) var(--transition-cinematic),
+              visibility 0s linear 0s;
+}
+.slide.exiting-up { opacity: 0; visibility: hidden; transform: scale(1.05) translateY(-50px); }
+.slide.exiting-down { opacity: 0; visibility: hidden; transform: scale(0.9) translateY(50px); }
+
+.slide--light { background: #ffffff; }
+.slide--gradient-soft { background: linear-gradient(145deg, #fff 0%, #f8f9fa 50%, #f0f0f5 100%); }
+.slide--gradient-cool { background: linear-gradient(145deg, #fff 0%, #f0f4ff 50%, #e8eeff 100%); }
+.slide--hero { background: linear-gradient(150deg, #f4f8ff 0%, #e6efff 55%, #dde8ff 100%); }
+
+/* Reveal */
+.reveal-element { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--transition-cinematic), transform 0.8s var(--transition-cinematic); }
+.reveal-element.revealed { opacity: 1; transform: translateY(0); }
+.reveal-element[data-delay="0"] { transition-delay: 0s; }
+.reveal-element[data-delay="1"] { transition-delay: 0.15s; }
+.reveal-element[data-delay="2"] { transition-delay: 0.3s; }
+.reveal-element[data-delay="3"] { transition-delay: 0.45s; }
+.reveal-element[data-delay="4"] { transition-delay: 0.6s; }
+
+/* 「実は間取り図1枚で」のページ */
+.slide--cover { background: #0c0e13; color: #fff; justify-content: center; overflow: hidden; }
+.cv-bg { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: blur(48px) brightness(.36) saturate(1.1); pointer-events: none; }
+.cv-copy, .cv-row { position: relative; z-index: 1; }
+.cv-copy { text-align: center; margin-bottom: calc(var(--u) * 2.2); }
+.cv-pre { font-size: max(18px, calc(var(--u) * 2.2)); font-weight: 700; letter-spacing: .06em; color: #9cc8ff; margin-bottom: calc(var(--u) * .5); }
+.cv-main { font-size: max(32px, calc(var(--u) * 5.2)); font-weight: 800; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
+.cv-main em { font-style: normal; color: #9cc8ff; }
+.cv-row { display: flex; align-items: center; justify-content: center; }
+.cv-frame { position: relative; flex: none; height: calc(100vh - var(--pad-y) * 2 - var(--u) * 13.5); aspect-ratio: 540 / 960; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+.cv-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cv-plan { margin: 0; max-width: 40vw; }
+.cv-plan img { display: block; height: calc(100vh - var(--pad-y) * 2 - var(--u) * 13.5); width: auto; border-radius: 10px; background: #fff; }
+.cv-arrow { font-size: max(28px, calc(var(--u) * 3.4)); font-weight: 800; line-height: 1; color: #9cc8ff; margin: 0 calc(var(--u) * 2.2); }
+
+/* 表紙 */
+.divider-line { width: 72px; height: 3px; background: var(--accent-1); margin: 32px auto; border-radius: 2px; }
+.cover-label { font-size: max(16px, calc(var(--u) * 1.5)); font-weight: 700; letter-spacing: 0.1em; color: var(--accent-1); text-align: center; margin-bottom: calc(var(--u) * 1.6); }
+.cover-title { font-size: max(30px, calc(var(--u) * 5)); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.cover-sub { font-size: max(16px, calc(var(--u) * 1.9)); font-weight: 600; color: var(--text-secondary); text-align: center; margin-top: calc(var(--u) * .9); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 中身の枠 */
+.wrap { width: 100%; max-width: 1760px; margin: 0 auto; }
+
+/* 見出し：青い小さな番号ラベル＋大きな黒い見出し */
+.head { text-align: center; margin-bottom: calc(var(--u) * 1.3); }
+.lbl { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; font-size: max(18px, calc(var(--u) * 1.7)); font-weight: 800; letter-spacing: .12em; color: var(--accent-1); line-height: 1.4; }
+.badge { display: inline-block; padding: 2px 12px; border-radius: 999px; background: #e6e6ea; color: #55555a; font-size: max(13px, calc(var(--u) * 1.1)); font-weight: 700; letter-spacing: .02em; }
+.ttl { font-size: max(24px, calc(var(--u) * 3)); font-weight: 800; line-height: 1.25; letter-spacing: -0.005em; margin-top: calc(var(--u) * .35); word-break: keep-all; overflow-wrap: anywhere; }
+.ttl .hl { color: var(--accent-1); }
+.slide--hero .ttl { font-size: max(26px, calc(var(--u) * 3.4)); }
+
+/* 共通の部品 */
+.cap { font-size: max(12px, calc(var(--u) * .95)); color: var(--text-secondary); text-align: center; font-weight: 700; line-height: 1.4; }
+.bullets { list-style: none; display: flex; flex-direction: column; gap: calc(var(--u) * .5); max-width: 100%; }
+.bullets li { position: relative; padding-left: 1.05em; font-size: max(16px, calc(var(--u) * 1.5)); font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .6em; width: .34em; height: .34em; border-radius: 50%; background: var(--accent-1); }
+
+
+/* 動画と「良いこと」の見出し・箇条 */
+.good h3 { font-size: max(18px, calc(var(--u) * 2.1)); font-weight: 800; color: var(--accent-1); line-height: 1.3; margin-bottom: calc(var(--u) * .6); }
+.good .bullets li { font-size: max(18px, calc(var(--u) * 1.9)); }
+.good .bullets { gap: calc(var(--u) * .7); }
+.groups { display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); min-width: 0; }
+
+/* 動画の大きな表示（横型）と、サムネ */
+.vid2 { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 25vw, 440px); gap: calc(var(--u) * 2); align-items: center; }
+.main-video { display: block; width: min(100%, calc((var(--avail) - 6px) * 16 / 9)); aspect-ratio: 16 / 9; justify-self: center; border-radius: 12px; background: #000; }
+.side { display: flex; flex-direction: column; gap: calc(var(--u) * 1); min-width: 0; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.thumb { padding: 0; border: 3px solid transparent; border-radius: 9px; background: none; cursor: pointer; overflow: hidden; line-height: 0; opacity: .7; transition: opacity .2s ease, border-color .2s ease; }
+.thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.thumb:hover { opacity: 1; }
+.thumb.selected { border-color: var(--accent-1); opacity: 1; }
+.vid2.wide { grid-template-columns: minmax(0, 1fr) clamp(280px, 29vw, 500px); }
+
+/* 間取り図（縦長）を大きく */
+
+/* こんな映像に：縦動画＋2つの箇条 */
+.cut { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: calc(var(--u) * 4); }
+.cut video { display: block; height: var(--avail); aspect-ratio: 9 / 16; width: auto; border-radius: 14px; background: #000; box-shadow: 0 6px 30px rgba(0, 40, 120, .18); }
+
+/* 写真10枚：横5×縦2。2行が高さに収まる幅に抑える */
+.photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(100%, calc((var(--avail) - 8px) / 2 * 4 / 3 * 5 + 32px)); margin: 0 auto; }
+.photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #f0f0f3; }
+
+/* 3D内覧 */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 600px); gap: calc(var(--u) * 2); align-items: center; }
+.two video { display: block; width: min(100%, calc((var(--avail) - 6px) * 16 / 9)); aspect-ratio: 16 / 9; justify-self: center; object-fit: cover; border-radius: 12px; background: #f0f0f3; }
+.two .side { align-items: center; }
+.two .good { align-self: stretch; }
+.proto-open { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: calc(var(--u) * .8) calc(var(--u) * 2); border-radius: 14px; background: var(--accent-1); color: #fff; text-decoration: none; }
+.proto-open b { font-size: max(18px, calc(var(--u) * 1.9)); font-weight: 800; }
+.qr { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; background: #fff; }
+.qr:empty { display: none; }
+.qr-block { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.qr-block.nogo { display: none; }
+.try { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.2); flex-wrap: wrap; }
+
+/* 良いこと：これまで→これから */
+.ba { list-style: none; display: flex; flex-direction: column; gap: calc(var(--u) * 1.1); }
+.ba li { display: flex; flex-direction: column; gap: 3px; padding-left: calc(var(--u) * 1.1); border-left: 4px solid var(--accent-1); }
+.ba .was { font-size: max(14px, calc(var(--u) * 1.3)); font-weight: 700; color: var(--text-secondary); line-height: 1.5; }
+.ba .was b { display: inline-block; margin-right: .5em; padding: 0 .6em; border-radius: 999px; background: #e6e6ea; color: #55555a; font-size: .85em; font-weight: 800; }
+.ba .now { position: relative; padding-left: 1.3em; font-size: max(18px, calc(var(--u) * 1.9)); font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.ba .now::before { content: "→"; position: absolute; left: 0; color: var(--accent-1); }
+
+/* 最後に */
+.end-pre { text-align: center; font-size: max(20px, calc(var(--u) * 2.4)); font-weight: 800; color: var(--text-secondary); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.end-main { text-align: center; font-size: max(32px, calc(var(--u) * 5.4)); font-weight: 800; line-height: 1.25; margin-top: calc(var(--u) * 1.4); word-break: keep-all; overflow-wrap: anywhere; }
+.end-foot { text-align: center; font-size: max(16px, calc(var(--u) * 1.7)); font-weight: 800; letter-spacing: .12em; color: var(--accent-1); }
+
+/* スマホ幅：縦に並べて、その枚の中でスクロール */
+.cut--from { grid-template-columns: auto auto auto auto; gap: calc(var(--u) * 2); }
+.cut--from .groups { margin-left: calc(var(--u) * 1.4); }
+.good .post { display: flex; align-items: center; gap: .3em; width: fit-content; margin-top: calc(var(--u) * 1.1); padding: .4em .9em; border-radius: 10px; background: rgba(0,113,227,.09); color: var(--accent-1); font-size: max(14px, calc(var(--u) * 1.35)); font-weight: 800; line-height: 1.4; word-break: keep-all; }
+.good .post b { flex: none; padding: .05em .6em; border-radius: 999px; background: var(--accent-1); color: #fff; font-size: .8em; font-weight: 800; }
+.good .note { margin-top: calc(var(--u) * .9); font-size: max(12px, calc(var(--u) * 1.1)); font-weight: 500; color: var(--text-secondary); line-height: 1.5; }
+/* ①のページ：右の文字の列が動画の高さに収まる大きさにする */
+@media (min-width: 769px) {
+  .cut--from .groups { gap: calc(var(--u) * 2); }
+  .cut--from .good h3 { font-size: max(17px, calc(var(--u) * 1.8)); margin-bottom: calc(var(--u) * .45); }
+  .cut--from .good .bullets { gap: calc(var(--u) * .5); }
+  .cut--from .good .bullets li { font-size: max(16px, calc(var(--u) * 1.6)); }
+  .cut--from .ba { gap: calc(var(--u) * .9); }
+  .cut--from .ba .was { font-size: max(13px, calc(var(--u) * 1.15)); }
+  .cut--from .ba .now { font-size: max(16px, calc(var(--u) * 1.6)); }
+}
+.from { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.from img { display: block; height: calc(var(--avail) * .6); width: auto; border-radius: 10px; background: #fff; box-shadow: 0 2px 14px rgba(0, 40, 120, .1); }
+.from figcaption { font-size: max(14px, calc(var(--u) * 1.3)); font-weight: 700; color: var(--text-secondary); }
+.flow { font-size: max(28px, calc(var(--u) * 3.4)); font-weight: 800; color: var(--accent-1); line-height: 1; }
+.recap { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2.2); width: min(100%, calc(var(--avail) * .34 * 16 / 9 * 3 + var(--u) * 4.4)); margin: 0 auto; }
+.recap li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.recap img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f0f0f3; box-shadow: 0 2px 14px rgba(0, 40, 120, .1); margin-bottom: calc(var(--u) * .6); }
+.recap .in { font-size: max(14px, calc(var(--u) * 1.4)); font-weight: 700; color: var(--text-secondary); line-height: 1.5; }
+.recap .in b { color: var(--accent-1); margin-right: .4em; }
+.recap .out { position: relative; padding-left: 1.3em; font-size: max(18px, calc(var(--u) * 2.1)); font-weight: 800; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.recap .out::before { content: "→"; position: absolute; left: 0; color: var(--accent-1); }
+.end .end-main { font-size: max(28px, calc(var(--u) * 3.8)); margin-top: calc(var(--u) * .5); }
+.end .end-foot { margin-top: calc(var(--u) * 1); }
+@media (max-width: 768px) {
+  :root { --u: 10px; }
+  .slide { padding: 24px 16px 40px; justify-content: flex-start; }
+  .nav-dots { right: 6px; gap: 10px; }
+  .head { margin-bottom: 14px; }
+  .vid2, .vid2.wide, .two { grid-template-columns: 1fr; }
+  .main-video, .two video { width: 100%; }
+  .thumbs { grid-template-columns: repeat(4, 1fr); }
+  .cut { grid-template-columns: 1fr; justify-items: center; gap: 20px; }
+  .cut video { height: auto; width: min(60vw, 260px); }
+  .photos { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .cut--from { grid-template-columns: 1fr; }
+  .cut--from .groups { margin-left: 0; }
+  .from img { height: auto; width: min(50vw, 200px); }
+  .flow { transform: rotate(90deg); }
+  .slide--cover { justify-content: center; padding: 56px 16px 52px; }
+  .cv-frame { height: auto; width: 42vw; }
+  .cv-arrow { margin: 0 8px; }
+  .cv-plan img { height: auto; width: 34vw; }
+  .recap { grid-template-columns: 1fr; width: 100%; }
+  .good { align-self: stretch; }
+  .two .good { align-self: stretch; }
+}
+@media (max-width: 480px) {
+  .keyboard-hint { display: none; }
+}
+
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html, body { overflow: visible !important; height: auto !important; width: auto !important; }
+  .progress-bar, .nav-dots, .keyboard-hint { display: none !important; }
+  .slide-container { position: static !important; }
+  .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; height: 100vh !important; page-break-after: always; break-after: page; overflow: hidden !important; }
+  .reveal-element { opacity: 1 !important; transform: none !important; }
+}
+@page { size: landscape; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-element { opacity: 1 !important; transform: none !important; }
+  .slide { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width: 12.5%;"></div>
+<div class="nav-dots" id="navDots"><button class="nav-dot active" data-slide="0" data-label="表紙" aria-label="表紙"></button><button class="nav-dot" data-slide="1" data-label="間取り図1枚で" aria-label="間取り図1枚で"></button><button class="nav-dot" data-slide="2" data-label="① 間取り図から映像" aria-label="① 間取り図から映像"></button><button class="nav-dot" data-slide="3" data-label="② 写真" aria-label="② 写真"></button><button class="nav-dot" data-slide="4" data-label="② 物件動画" aria-label="② 物件動画"></button><button class="nav-dot" data-slide="5" data-label="③ 3D内覧" aria-label="③ 3D内覧"></button><button class="nav-dot" data-slide="6" data-label="取引先の事例" aria-label="取引先の事例"></button><button class="nav-dot" data-slide="7" data-label="まとめ" aria-label="まとめ"></button></div>
+<div class="keyboard-hint" id="keyboardHint"><span class="key-icon">&#8593;</span><span class="key-icon arrow-down">&#8595;</span><span>or</span><span class="key-icon">Space</span></div>
+
+<div class="slide-container">
+
+<section class="slide slide--light active">
+<div class="reveal-element" data-delay="0"><p class="cover-label">FA Project ／ 賃貸仲介会社さま向け</p></div>
+<div class="reveal-element" data-delay="1"><h1 class="cover-title">来店の前に、<wbr>部屋を絞ってもらう</h1></div>
+<div class="reveal-element" data-delay="2"><div class="divider-line" style="margin-top:28px"></div></div>
+<div class="reveal-element" data-delay="3"><p class="cover-sub">物件動画 ／ 部屋のイメージ映像 ／ 3D内覧</p></div>
+</section>
+
+<section class="slide slide--cover">
+<img class="cv-bg" src="media/m01_end.jpg" alt="">
+<div class="reveal-element" data-delay="0"><div class="cv-copy"><p class="cv-pre">実はこれ、</p><h1 class="cv-main">間取り図<em>1枚</em>で<wbr>作れます</h1></div></div>
+<div class="reveal-element" data-delay="1"><div class="cv-row">
+<figure class="cv-plan"><img src="media/m01_plan_r.jpg" alt="間取り図"></figure>
+<span class="cv-arrow" aria-hidden="true">→</span>
+<div class="cv-frame">
+<video class="cv-v2" src="media/m01_cut.mp4" poster="media/m01_plan_r.jpg" autoplay muted loop playsinline preload="auto"></video>
+</div>
+</div></div>
+</section>
+
+<section class="slide slide--hero">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">①<span class="badge">AI生成イメージ</span></span><h2 class="ttl">間取り図1枚から、<wbr>こんな映像に</h2></div></div>
+<div class="reveal-element" data-delay="1"><div class="cut cut--from">
+<figure class="from"><img src="media/m01_plan_r.jpg" alt="間取り図"><figcaption>間取り図</figcaption></figure>
+<span class="flow" aria-hidden="true">→</span>
+<video src="media/m01_cut.mp4" muted autoplay loop playsinline preload="auto"></video>
+<div class="groups">
+<div class="good"><h3>こんなお悩みに</h3><ul class="bullets"><li>チャットで送れるのが、<wbr>写真と図面だけ</li><li>入居中で、<wbr>まだ中を見せられない</li><li>遠方の方に、<wbr>部屋が伝わらない</li></ul></div>
+<div class="good"><h3>良いこと</h3><ul class="ba"><li><span class="was"><b>これまで</b>退去を待ってから内見</span><span class="now">退去前から、<wbr>部屋のイメージを<wbr>送れる</span></li><li><span class="was"><b>これまで</b>図面と空室の写真だけ</span><span class="now">家具のある暮らしを、<wbr>歩く目線で<wbr>見せられる</span></li></ul><p class="note">※イメージ映像。実物と照合のうえ使用</p></div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section class="slide slide--light">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">②</span><h2 class="ttl">写真が、これだけあれば</h2></div></div>
+<div class="reveal-element" data-delay="1"><div class="photos"><img src="media/w_shiro_01.jpg" alt=""><img src="media/w_shiro_02.jpg" alt=""><img src="media/w_shiro_03.jpg" alt=""><img src="media/w_shiro_04.jpg" alt=""><img src="media/w_shiro_05.jpg" alt=""><img src="media/w_shiro_06.jpg" alt=""><img src="media/w_shiro_07.jpg" alt=""><img src="media/w_shiro_08.jpg" alt=""><img src="media/w_shiro_09.jpg" alt=""><img src="media/w_shiro_10.jpg" alt=""></div></div>
+</div>
+</section>
+
+<section class="slide slide--gradient-soft">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">②</span><h2 class="ttl">1分弱の物件動画に</h2></div></div>
+<div class="reveal-element" data-delay="1"><div class="vid2 wide">
+<video class="main-video" src="media/v_shirokanetakanawa.mp4" poster="media/v_shirokanetakanawa.jpg" controls muted autoplay loop playsinline preload="metadata"></video>
+<div class="side"><div class="good"><h3>良いこと</h3><ul class="ba"><li><span class="was"><b>これまで</b>チャットで写真を何枚も送る</span><span class="now">動画1本を送れば、<wbr>部屋が伝わる</span></li><li><span class="was"><b>これまで</b>動画には撮影が必要</span><span class="now">今ある写真10枚から<wbr>作れる</span></li><li><span class="was"><b>これまで</b>内見に行って初めて分かる</span><span class="now">来店前に、<wbr>見たい部屋を<wbr>絞ってもらえる</span></li></ul><p class="post"><b>SUUMO</b>のような物件ページに、<wbr>動画で載せられます</p></div></div>
+</div></div>
+</div>
+</section>
+
+<section class="slide slide--gradient-cool">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">③<span class="badge">試作 ／ 実物と違う所あり</span></span><h2 class="ttl">図面と写真から、<wbr>歩ける3D内覧</h2></div></div>
+<div class="reveal-element" data-delay="1"><div class="two">
+<video src="media/m02_walk.mp4" poster="media/m02_walk.jpg" muted autoplay loop playsinline preload="metadata"></video>
+<div class="side"><div class="try"><a class="proto-open" href="./3d/" target="_blank" rel="noopener"><b>触ってみてください</b></a><div class="qr-block" id="qrBlock"><div class="qr" id="qrBox"></div><p class="cap">スマホで読み取る</p></div></div><div class="good"><h3>良いこと</h3><ul class="ba"><li><span class="was"><b>これまで</b>内見は現地に行くしかない</span><span class="now">ビデオ接客で、<wbr>一緒に部屋の中を<wbr>歩ける</span></li><li><span class="was"><b>これまで</b>遠くのお客様は来にくい</span><span class="now">遠方の方も、<wbr>来店前に中を<wbr>確かめられる</span></li><li><span class="was"><b>これまで</b>図面からつながりを想像</span><span class="now">歩いて、<wbr>部屋のつながりが<wbr>つかめる</span></li></ul></div></div>
+</div></div>
+</div>
+</section>
+
+<section class="slide slide--light">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">取引先の事例</span><h2 class="ttl">Jグランド様</h2></div></div>
+<div class="reveal-element" data-delay="1"><div class="vid2">
+<video id="mainVideo" class="main-video" src="media/v_musashikoyama2.mp4" poster="media/v_musashikoyama2.jpg" controls muted autoplay loop playsinline preload="metadata"></video>
+<div class="side">
+<div class="thumbs" id="thumbs"><button type="button" class="thumb selected" data-v="musashikoyama2" aria-label="武蔵小山"><img src="media/v_musashikoyama2.jpg" alt=""></button><button type="button" class="thumb" data-v="ikebukuro" aria-label="池袋"><img src="media/v_ikebukuro.jpg" alt=""></button><button type="button" class="thumb" data-v="seta" aria-label="瀬田"><img src="media/v_seta.jpg" alt=""></button><button type="button" class="thumb" data-v="meidaimae" aria-label="明大前"><img src="media/v_meidaimae.jpg" alt=""></button><button type="button" class="thumb" data-v="uenoiriya" aria-label="上野入谷"><img src="media/v_uenoiriya.jpg" alt=""></button><button type="button" class="thumb" data-v="kitaikebukuro" aria-label="北池袋"><img src="media/v_kitaikebukuro.jpg" alt=""></button><button type="button" class="thumb" data-v="shirokanetakanawa" aria-label="白金高輪"><img src="media/v_shirokanetakanawa.jpg" alt=""></button></div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section class="slide slide--hero">
+<div class="wrap">
+<div class="reveal-element" data-delay="0"><div class="head"><span class="lbl">まとめ</span><h2 class="ttl">今ある写真と図面から、<wbr>作れるもの</h2></div></div>
+<div class="reveal-element" data-delay="1"><ul class="recap">
+<li><img src="media/m01_end.jpg" alt=""><span class="in"><b>①</b>間取り図1枚から</span><span class="out">部屋のイメージ映像</span></li>
+<li><img src="media/v_shirokanetakanawa.jpg" alt=""><span class="in"><b>②</b>写真10枚から</span><span class="out">1分弱の物件動画</span></li>
+<li><img src="media/m02_walk.jpg" alt=""><span class="in"><b>③</b>図面と写真から</span><span class="out">歩ける3D内覧</span></li>
+</ul></div>
+<div class="reveal-element" data-delay="2"><div class="divider-line"></div><div class="end"><p class="end-pre">チャットでも、<wbr>ビデオ接客でも</p><h2 class="end-main">ぜひ一度、<wbr>お話しさせてください</h2><p class="end-foot">FA Project</p></div></div>
+</div>
+</section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function() {
+  var TRANSITION_DURATION = 600;
+  var DEBOUNCE_MS = 80;
+  var WHEEL_THRESHOLD = 50;
+
+  var currentSlide = 0;
+  var isTransitioning = false;
+  var wheelAccumulator = 0;
+  var wheelTimeout = null;
+  var hasInteracted = false;
+
+  var slides = document.querySelectorAll('.slide');
+  var TOTAL_SLIDES = slides.length;
+  var dots = document.querySelectorAll('.nav-dot');
+  var progressBar = document.getElementById('progressBar');
+  var keyboardHint = document.getElementById('keyboardHint');
+
+  function syncVideos() {
+    slides.forEach(function(s, i) {
+      s.querySelectorAll('video').forEach(function(v) {
+        if (i === currentSlide) {
+          if (v.hasAttribute('data-manual')) return;
+          var p = v.play();
+          if (p && p.catch) p.catch(function() {});
+        } else {
+          v.pause();
+        }
+      });
+    });
+  }
+
+  function goToSlide(index, direction) {
+    if (isTransitioning || index === currentSlide || index < 0 || index >= TOTAL_SLIDES) return;
+    isTransitioning = true;
+
+    if (!hasInteracted) {
+      hasInteracted = true;
+      if (keyboardHint) keyboardHint.classList.add('hidden');
+    }
+
+    var dir = direction || (index > currentSlide ? 'up' : 'down');
+    var prev = slides[currentSlide];
+    var next = slides[index];
+
+    prev.classList.remove('active');
+    prev.classList.add(dir === 'up' ? 'exiting-up' : 'exiting-down');
+    prev.querySelectorAll('.reveal-element').forEach(function(el) { el.classList.remove('revealed'); });
+
+    next.classList.remove('exiting-up', 'exiting-down');
+    next.classList.add('active');
+    next.scrollTop = 0;
+
+    currentSlide = index;
+    updateDots();
+    updateProgress();
+    revealElements();
+    syncVideos();
+
+    setTimeout(function() {
+      prev.classList.remove('exiting-up', 'exiting-down');
+      isTransitioning = false;
+    }, TRANSITION_DURATION);
+  }
+
+  function updateDots() {
+    dots.forEach(function(dot, i) { dot.classList.toggle('active', i === currentSlide); });
+  }
+  function updateProgress() {
+    if (progressBar) progressBar.style.width = ((currentSlide + 1) / TOTAL_SLIDES * 100) + '%';
+  }
+  function revealElements() {
+    slides[currentSlide].querySelectorAll('.reveal-element').forEach(function(el) { el.classList.add('revealed'); });
+  }
+  function canScroll(dy) {
+    var s = slides[currentSlide];
+    if (s.scrollHeight <= s.clientHeight + 2) return false;
+    if (dy > 0) return s.scrollTop + s.clientHeight < s.scrollHeight - 2;
+    return s.scrollTop > 2;
+  }
+  window.goToSlide = goToSlide;
+
+  dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goToSlide(i); }); });
+  // 物件動画の切り替え
+  var mainVideo = document.getElementById('mainVideo');
+  var thumbBtns = document.querySelectorAll('.thumb');
+  function selectVideo(name) {
+    thumbBtns.forEach(function(b) { b.classList.toggle('selected', b.getAttribute('data-v') === name); });
+    mainVideo.muted = true;
+    mainVideo.poster = 'media/v_' + name + '.jpg';
+    mainVideo.src = 'media/v_' + name + '.mp4';
+    mainVideo.load();
+    var p = mainVideo.play();
+    if (p && p.catch) p.catch(function() {});
+  }
+  thumbBtns.forEach(function(b) {
+    b.addEventListener('click', function() { selectVideo(b.getAttribute('data-v')); });
+  });
+
+  // QRコード（読み込めなければボタンだけ残す）
+  try {
+    var qrBox = document.getElementById('qrBox');
+    new QRCode(qrBox, { text: 'https://faproject-cm.github.io/fudosan-works/3d/', width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
+  } catch (err) {
+    var qb = document.getElementById('qrBlock');
+    if (qb) qb.classList.add('nogo');
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('button, a, video')) return;
+    goToSlide(currentSlide + 1, 'up');
+  });
+
+  document.addEventListener('keydown', function(e) {
+    switch (e.key) {
+      case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+        e.preventDefault(); goToSlide(currentSlide + 1, 'up'); break;
+      case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+        e.preventDefault(); goToSlide(currentSlide - 1, 'down'); break;
+      case 'Home':
+        e.preventDefault(); goToSlide(0, 'down'); break;
+      case 'End':
+        e.preventDefault(); goToSlide(TOTAL_SLIDES - 1, 'up'); break;
+    }
+  });
+
+  document.addEventListener('wheel', function(e) {
+    if (canScroll(e.deltaY)) return;
+    e.preventDefault();
+    wheelAccumulator += e.deltaY;
+    clearTimeout(wheelTimeout);
+    wheelTimeout = setTimeout(function() { wheelAccumulator = 0; }, DEBOUNCE_MS);
+    if (Math.abs(wheelAccumulator) >= WHEEL_THRESHOLD) {
+      if (wheelAccumulator > 0) goToSlide(currentSlide + 1, 'up');
+      else goToSlide(currentSlide - 1, 'down');
+      wheelAccumulator = 0;
+    }
+  }, { passive: false });
+
+  var touchStartY = 0;
+  document.addEventListener('touchstart', function(e) { touchStartY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', function(e) {
+    var s = slides[currentSlide];
+    if (s.scrollHeight > s.clientHeight + 2) return;
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchend', function(e) {
+    var diff = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 50 && !canScroll(diff)) {
+      if (diff > 0) goToSlide(currentSlide + 1, 'up');
+      else goToSlide(currentSlide - 1, 'down');
+    }
+  }, { passive: true });
+
+  // 画面に入りきらないページだけ、中身ごと少し縮めて収める（スマホ幅はスクロールのまま）
+  function fitSlides() {
+    var small = window.innerWidth <= 768;
+    slides.forEach(function(s) {
+      var w = s.querySelector(':scope > .wrap');
+      if (!w) return;
+      w.style.zoom = '';
+      if (small) return;
+      var cs = getComputedStyle(s);
+      var room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      function need() { return w.getBoundingClientRect().height / s.getBoundingClientRect().height * s.clientHeight; }
+      if (need() <= room) return;
+      var lo = 0.6, hi = 1;
+      for (var k = 0; k < 8; k++) {
+        var mid = (lo + hi) / 2;
+        w.style.zoom = mid;
+        if (need() <= room) lo = mid; else hi = mid;
+      }
+      w.style.zoom = lo;
+    });
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function() { clearTimeout(fitTimer); fitTimer = setTimeout(fitSlides, 120); });
+  window.addEventListener('load', fitSlides);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
+  fitSlides();
+
+  // 初期表示: 1枚目をすぐ見せ、動画は全部止める
+  revealElements();
+  updateProgress();
+  syncVideos();
+})();
+</script>
+<script>
+/* 開封記録（2026-11-27）: 専用リンク ?c=番号 で開かれたときだけ、開いたことを記録する（1つのタブで1回） */
+(function () {
+  var LOG = 'https://script.google.com/macros/s/AKfycbwSrszOOdxU1qrGRdsf8Vjl1qIUwhbT9BmluWGDfzIJR3BOD3D_RI8xJTD46ZNF8s2hbA/exec';
+  var m = /[?&]c=([a-z]{1,2}\d{3})(?:&|$)/i.exec(location.search);
+  if (!m) return;
+  var c = m[1].toLowerCase();
+  // 3D へのリンクにも番号を付けて渡す
+  var a = document.querySelectorAll('a[href^="./3d/"]');
+  for (var i = 0; i < a.length; i++) a[i].setAttribute('href', './3d/?c=' + c);
+  try { var k = 'fa_open_top_' + c; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  var u = LOG + '?k=' + c + '&p=top&u=' + encodeURIComponent(navigator.userAgent.slice(0, 200));
+  try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch (e) { new Image().src = u; }
+})();
+</script>
+</body>
+</html>
